@@ -1,11 +1,15 @@
 openocd.cfg
 
-source [find interface/stlink.cfg]
-transport select hla_swd
-source [find target/stm32g4x.cfg]
+`source [find interface/stlink.cfg]`
 
-# program mode configure:
-# program bms_demo.elf verify reset exit
+`transport select hla_swd`
 
-# debug mode configure : halt target after gdb attached
-$_TARGETNAME configure -event gdb-attach { halt }
+`source [find target/stm32g4x.cfg]`
+
+`# program mode configure:`
+
+`# program bms_demo.elf verify reset exit`
+
+`# debug mode configure : halt target after gdb attached`
+
+`$_TARGETNAME configure -event gdb-attach { halt }`
